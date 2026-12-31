@@ -1,8 +1,7 @@
 import { DarkModeToggle } from '@/components/DarkModeToggle';
 import { SimpleCalculator } from '@/components/SimpleCalculator';
 import { useStore } from '@/store';
-import { ActionIcon, Button, Card, Container, Grid, Group, Paper, Stack, Text } from '@mantine/core';
-import { IconBackspace, IconMoonFilled } from '@tabler/icons-react';
+import { Card, Container, Group, Paper, Stack, Text } from '@mantine/core';
 
 export function HomePage() {
   const { equation } = useStore();

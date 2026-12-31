@@ -12,7 +12,7 @@ const infixToPostFix = (infix: string): string[] => {
     '-': 1,
   };
   const stack: string[] = [];
-  let postfix: string[] = [];
+  const postfix: string[] = [];
   let curNum = '';
 
   for (let i = 0; i < infix.length; i++) {
@@ -75,7 +75,7 @@ const calculatePostFix = (postfix: string[]): string => {
           stack.push(a % b);
           break;
         case '^':
-          stack.push(Math.pow(a, b));
+          stack.push(a ** b);
           break;
       }
     }
