@@ -1,9 +1,9 @@
 import { useStore } from "@/store";
 import { Button, Grid } from "@mantine/core";
-import { IconBackspace, IconDivide, IconEqual, IconMinus, IconParentheses, IconPlus, IconSquareRoot2, IconSuperscript, IconX } from "@tabler/icons-react";
+import { IconBackspace, IconDivide, IconEqual, IconMinus, IconPlus, IconSquareRoot2, IconSuperscript, IconX } from "@tabler/icons-react";
 
 export const SimpleCalculator = () => {
-    const { addNum, deleteLast, addOperator, addPower, solve, clear, makeDenom } = useStore();
+    const { addNum, deleteLast, addOperator, addPower, solve, clear } = useStore();
     return (
         <Grid mt="lg">
             <Grid.Col span={3}>

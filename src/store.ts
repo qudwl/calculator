@@ -21,16 +21,15 @@ export const useStore = create<Store>()((set) => ({
       }
       if (state.equation.length < 45) {
         return { equation: state.equation + num.toString() };
-      } else {
-        return { equation: state.equation };
       }
+      return { equation: state.equation };
     }),
   deleteLast: () =>
     set((state) => {
       if (state.equation.length === 1) {
         return { equation: '0' };
-      } else if (state.equation.slice(-1) === ')') {
-        const index = state.equation.lastIndexOf('');
+      }
+      if (state.equation.slice(-1) === ')') {
         return { equation: state.equation.slice(state.equation.indexOf('('), -1) };
       }
       return { equation: state.equation.slice(0, -1) };
@@ -38,20 +37,18 @@ export const useStore = create<Store>()((set) => ({
   addOperator: (operator) =>
     set((state) => {
       const lastChar = state.equation.slice(-1);
-      let numbers = /\d+/;
+      const numbers = /\d+/;
       if (numbers.test(lastChar) && state.equation.length < 45) {
         return { equation: state.equation + operator };
-      } else {
-        return { equation: state.equation.slice(0, -1) + operator };
       }
+      return { equation: state.equation.slice(0, -1) + operator };
     }),
   addPower: (num) =>
     set((state) => {
       if (/\d+/.test(state.equation.slice(-1)) || /[)]/.test(state.equation.slice(-1))) {
-        return { equation: '(' + state.equation + ')^' + num.toString() };
-      } else {
-        return { equation: state.equation };
+        return { equation: `(${state.equation})^${num}` };
       }
+      return { equation: state.equation };
     }),
   solve: () =>
     set((state) => {
@@ -61,9 +58,8 @@ export const useStore = create<Store>()((set) => ({
   makeDenom: () =>
     set((state) => {
       if (/\d+/.test(state.equation.slice(-1)) || /[)]/.test(state.equation.slice(-1))) {
-        return { equation: state.equation + '1/(' };
-      } else {
-        return { equation: state.equation };
+        return { equation: `${state.equation}1/(` };
       }
+      return { equation: state.equation };
     }),
 }));
